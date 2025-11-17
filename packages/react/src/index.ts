@@ -60,6 +60,11 @@ function useOptions(
     resumeStream: fullOptions.resumeStream,
     startOnLoad: fullOptions.startOnLoad,
     processorType: fullOptions.processorType,
+  } as RealTimeVADOptions
+
+  // 只有当modelURL存在时才添加它
+  if (fullOptions.modelURL) {
+    vadOptions.modelURL = fullOptions.modelURL
   }
   if (fullOptions.ortConfig) {
     vadOptions.ortConfig = fullOptions.ortConfig
