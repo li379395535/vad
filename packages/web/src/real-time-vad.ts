@@ -55,6 +55,7 @@ type AssetOptions = {
 
 type ModelOptions = {
   model: "v5" | "legacy"
+  modelURL?: string
 }
 
 export interface RealTimeVADOptions
@@ -267,9 +268,9 @@ export class MicVAD {
       fullOptions.ortConfig(ort)
     }
 
-    const modelFile =
+    const modelFile = 
       fullOptions.model === "v5" ? sileroV5File : sileroLegacyFile
-    const modelURL = fullOptions.baseAssetPath + modelFile
+    const modelURL = fullOptions.modelURL || fullOptions.baseAssetPath + modelFile
     const modelFactory: ModelFactory =
       fullOptions.model === "v5" ? SileroV5.new : SileroLegacy.new
     let model: Model
